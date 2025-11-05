@@ -23,11 +23,10 @@ namespace XperiaRPG.Scripts.Character.Attributes
                 _xp = value;
                 Level = MathUtility.ConvertXpToLevel(_xp);
 
-                if (Level > PreviousLevel)
-                {
-                    Cutscenes.NewLevel(Name, Level);
-                    PreviousLevel = Level;
-                }
+                if (Level <= PreviousLevel) return;
+                
+                Cutscenes.NewLevel(Name, Level); // level up screen
+                PreviousLevel = Level;
 
             }
         }
@@ -60,8 +59,7 @@ namespace XperiaRPG.Scripts.Character.Attributes
         {
             var symbol = "+";
             if (Amount < 0) symbol = "";
-            var text = symbol + Amount + " " + Unit + " to " + Name;
-            return text;
+            return symbol + Amount + " " + Unit + " to " + Name;
         }
     }
 }

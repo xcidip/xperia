@@ -20,7 +20,6 @@ namespace XperiaRPG.Scripts.Character.Attributes
     public class Stats
     {
         private List<Stat> List { get; }
-        private List<Stat> CombatList { get; }
 
         public Stats(int stamina, int defense, int natureRes, int frostRes, int fireRes, int strength,int intellect, int agility, int luck)
         {
@@ -60,6 +59,7 @@ namespace XperiaRPG.Scripts.Character.Attributes
                 Console.WriteLine($"{stat.ShortName} - {stat.Name} - {stat.Description}");
             }
         }
+        // Count the average level of the player (All levels/count of skills)
         public double CombatLevel()
         {
             var combatLevel = 0;

@@ -22,18 +22,16 @@ namespace XperiaRPG.Scripts.Misc
             {
                 if (WeaponStyleCheck(player.CharacterInfo[1].WeaponStyle, item.WeaponStyle)) return true;
             }
-            if (LevelCheck(player.Skills.Lookup("PLAYER").Level, item.RequiredLevel)) return true;
-
-            return false;
+            return LevelCheck(player.Skills.Lookup("PLAYER").Level, item.RequiredLevel);
         }
-        public static bool LevelCheck(int level, int requiredLevel)
+        private static bool LevelCheck(int level, int requiredLevel)
         {
             if (requiredLevel < level) return false;
             Console.WriteLine($"Player level too low. {requiredLevel} level required!");
             Choice.PressEnter();
             return true;
         }
-        public static bool WeaponStyleCheck(string yourStyle, string weaponStyle)
+        private static bool WeaponStyleCheck(string yourStyle, string weaponStyle)
         {
             if (weaponStyle == "all") return false;
 
@@ -43,7 +41,7 @@ namespace XperiaRPG.Scripts.Misc
             Choice.PressEnter();
             return true;
         }
-        public static bool ArmorTypeCheck(string yourArmorType, string armorType)
+        private static bool ArmorTypeCheck(string yourArmorType, string armorType)
         {
             if (armorType == "all") return false;
 

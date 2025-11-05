@@ -52,7 +52,7 @@ namespace XperiaRPG.Scripts.Character.Attributes
         {
             Lookup("Evasion").Value = 0;
         }
-        public void ResetHealth(Stats stats)
+        private void ResetHealth(Stats stats)
         {
             Lookup("Health").Value = stats.Lookup("Stamina").Points * 2;
         }
@@ -67,9 +67,9 @@ namespace XperiaRPG.Scripts.Character.Attributes
         static double CalculateEvasionChance(double enemyCombatLevel, double yourCombatLevel, int yourDefense)
         {
             // customize these parameters based on the specific mechanics of your game
-            double baseEvasionChance = 5; // a base value for evasion chance
-            double combatLevelDifferenceFactor = 0.5; // modify this factor to adjust the impact of combat level difference
-            double defenseFactor = 0.3; // modify this factor to adjust the impact of defense
+            const int baseEvasionChance = 5; // a base value for evasion chance
+            const float combatLevelDifferenceFactor = 0.5f; // modify this factor to adjust the impact of combat level difference
+            const float defenseFactor = 0.3f; // modify this factor to adjust the impact of defense
 
             // calculate the difference in combat levels
             double combatLevelDifference = yourCombatLevel - enemyCombatLevel;
@@ -82,8 +82,6 @@ namespace XperiaRPG.Scripts.Character.Attributes
 
             return adjustedEvasionChance;
         }
-
-
 
         public void Print()
         {

@@ -24,7 +24,7 @@ namespace XperiaRPG.Scripts.Character.NPC
     public class Npc
     {
         public string Name { get; set; }
-        public DialogNode DialogTree { get; set; }
+        private DialogNode DialogTree { get; set; }
 
         public Npc(string name, DialogNode dialogTree)
         {
@@ -32,6 +32,11 @@ namespace XperiaRPG.Scripts.Character.NPC
             DialogTree = dialogTree;
         }
 
+        /// <summary>
+        /// Talk to NPC characters via DialogNodes
+        /// Divided into ActionResponses and DialogResponses
+        /// </summary>
+        /// <param name="player"></param>
         public void Talk(Player.Player player)
         {
             // start new conversation or again start the same
@@ -44,32 +49,32 @@ namespace XperiaRPG.Scripts.Character.NPC
                 while (true)
                 {
 
-                    Console.WriteLine($"{Name}:\n{dialog.Text}");
+                    Console.WriteLine($"{Name}:\n{dialog?.Text}");
 
                     var numOfOptions = 0;
 
-                    var ListOfDialogResponses = new List<int>();
-                    var ListOfActionResponses = new List<int>();
+                    var listOfDialogResponses = new List<int>();
+                    var listOfActionResponses = new List<int>();
 
                     // if DialogResponses exists show dialog options
-                    if (dialog.DialogResponses != null)
+                    if (dialog?.DialogResponses != null)
                     {
                         foreach (var option in dialog.DialogResponses)
                         {
                             Console.WriteLine($"({numOfOptions + 1}) {option.Item1}");
                             numOfOptions++;
-                            ListOfDialogResponses.Add(numOfOptions);
+                            listOfDialogResponses.Add(numOfOptions);
                         }
                     }
 
                     // if ActionResponses exists show action options
-                    if (dialog.ActionResponses != null)
+                    if (dialog?.ActionResponses != null)
                     {
                         foreach (var option in dialog.ActionResponses)
                         {
                             Console.WriteLine($"({numOfOptions + 1}) {option.Item1}");
                             numOfOptions++;
-                            ListOfActionResponses.Add(numOfOptions);
+                            listOfActionResponses.Add(numOfOptions);
                         }
                     }
 
@@ -82,14 +87,14 @@ namespace XperiaRPG.Scripts.Character.NPC
                     var choice = Choice.NumberRangeValidation(1, numOfOptions);
 
                     // Execute the associated action when an action response is selected
-                    if (ListOfActionResponses.Contains(choice))
+                    if (listOfActionResponses.Contains(choice))
                     {
-                        dialog?.ActionResponses?[choice - 1 - ListOfDialogResponses.Count].Item2.Invoke(player); //invoke the delegate
+                        dialog?.ActionResponses?[choice - 1 - listOfDialogResponses.Count].Item2.Invoke(player); //invoke the delegate
                         break;
                     }
 
                     // Move to the next dialog node when a dialogue response is selected
-                    if (ListOfDialogResponses.Contains(choice))
+                    if (listOfDialogResponses.Contains(choice))
                     {
                         dialog = dialog?.DialogResponses?[choice - 1].Item2;                       
                     }
@@ -105,7 +110,7 @@ namespace XperiaRPG.Scripts.Character.NPC
     
     public class NpcList
     {
-        public readonly List<Npc> List;
+        private readonly List<Npc> List;
         public NpcList()
         {
             List = new List<Npc>

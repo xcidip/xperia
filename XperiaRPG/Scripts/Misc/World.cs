@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using XperiaRPG.Scripts.Character.NPC;
 using XperiaRPG.Scripts.Character.Player;
 using XperiaRPG.Scripts.Character.Player.CharacterCreation;
-using XperiaRPG.Scripts.Characters;
 using XperiaRPG.Scripts.Skills;
 using XperiaRPG.Scripts.UI;
 
@@ -60,8 +59,8 @@ namespace XperiaRPG.Scripts.Misc
                     Console.WriteLine($"{zone.Name}");
 
                     var numOfOptions = 0;
-                    var ListOfDialogResponses = new List<int>();
-                    var ListOfActionResponses = new List<int>();
+                    var listOfDialogResponses = new List<int>();
+                    var listOfActionResponses = new List<int>();
 
                     #region Printing choices
                     if (zone.ZoneTeleports != null)
@@ -70,7 +69,7 @@ namespace XperiaRPG.Scripts.Misc
                         {
                             Console.WriteLine($"({numOfOptions + 1}) {option.Name}");
                             numOfOptions++;
-                            ListOfDialogResponses.Add(numOfOptions);
+                            listOfDialogResponses.Add(numOfOptions);
                         }
                     }
 
@@ -80,7 +79,7 @@ namespace XperiaRPG.Scripts.Misc
                         {
                             Console.WriteLine($"({numOfOptions + 1}) {option.Item1}");
                             numOfOptions++;
-                            ListOfActionResponses.Add(numOfOptions);
+                            listOfActionResponses.Add(numOfOptions);
                         }
                     }
                     if (visitedZones.Count > 0)
@@ -88,7 +87,7 @@ namespace XperiaRPG.Scripts.Misc
                         Console.WriteLine($"({numOfOptions + 1}) Go back!");
                         numOfOptions++;
                     }
-                        #endregion
+                    #endregion
 
 
                     if (numOfOptions == 0)
@@ -98,13 +97,13 @@ namespace XperiaRPG.Scripts.Misc
 
                     var choice = Choice.NumberRangeValidation(1, numOfOptions);
 
-                    if (ListOfActionResponses.Contains(choice))
+                    if (listOfActionResponses.Contains(choice))
                     {
-                        zone?.Actions?[choice - 1 - ListOfDialogResponses.Count].Item2.Invoke(player);
+                        zone?.Actions?[choice - 1 - listOfDialogResponses.Count].Item2.Invoke(player);
                         break;
                     }
 
-                    if (ListOfDialogResponses.Contains(choice))
+                    if (listOfDialogResponses.Contains(choice))
                     {
                         visitedZones.Push(zone); // push current zone to the stack before moving
                         zone = zone?.ZoneTeleports?[choice - 1];

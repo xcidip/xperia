@@ -32,7 +32,7 @@ namespace XperiaRPG.Scripts.Items
                           $"Required level to equip: {RequiredLevel}\n" +
                           $"It goes in {GearSlot} slot\n" +
                           $"It sells for: {Price}gp\n" +
-                          $"Bonuses: ");
+                          "Bonuses: ");
             foreach (var attributeBonus in AttributeBonusList)
             {
                 Console.Write($"{attributeBonus.Bonus()}, ");
@@ -46,7 +46,6 @@ namespace XperiaRPG.Scripts.Items
 
     public class Armor : Equipable
     {
-
         public Armor(int requiredLevel, GearSlot gearSlot, string armorType, string name, int price, string description,
             List<AttBonus> attributeBonusList, (ConsoleColor Foreground, ConsoleColor Background) colors)
             : base(requiredLevel, gearSlot, name, price, description, attributeBonusList, colors)
@@ -76,7 +75,7 @@ namespace XperiaRPG.Scripts.Items
                           $"It goes in {GearSlot} slot" +
                           $"Weapon Style: {WeaponStyle}\n" +
                           $"It sells for: {Price}gp\n" +
-                          $"Bonuses: ");
+                          "Bonuses: ");
             foreach (var attributeBonus in AttributeBonusList)
             {
                 Console.Write($"{attributeBonus.Bonus()}, ");

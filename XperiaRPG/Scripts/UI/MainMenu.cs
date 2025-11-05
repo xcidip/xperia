@@ -15,7 +15,7 @@ namespace XperiaRPG.Scripts.UI
             {
                 Thread.Sleep(speed);
                 Console.Clear();
-                Console.WriteLine("Welcome to Xeloria RPG!\n");
+                Console.WriteLine("Welcome to Xperia RPG!\n");
                 Console.WriteLine(welcome.StickMan[i]);
                 if (i > 1) { Console.Write("\n(1) Start"); }
                 if (i > 2) { Console.Write(" new"); }

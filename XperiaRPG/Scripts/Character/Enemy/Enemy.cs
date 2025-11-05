@@ -1,13 +1,11 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Remoting.Messaging;
 using XperiaRPG.Scripts.Character.Attributes;
 using XperiaRPG.Scripts.Character.Player.CharacterCreation;
 using XperiaRPG.Scripts.Items;
 
-namespace XperiaRPG.Scripts.Characters
+namespace XperiaRPG.Scripts.Character.Enemy
 {
-    public class Enemy : Character.Character
+    public class Enemy : Character
     {
         public string Name { get; set; }
         public PlayerSetting Profession { get; set; }
@@ -26,7 +24,7 @@ namespace XperiaRPG.Scripts.Characters
             DropTable = dropTable;
         }
 
-        public void DecreaseHP(int amount)
+        public void DecreaseHp(int amount)
         {
             CombatStats.DecreaseHP(amount);
         }
@@ -47,27 +45,24 @@ namespace XperiaRPG.Scripts.Characters
     public class EnemyList
     {
         List<Enemy> List { get; }
-        ProfessionList ProfessionList;
-        EnemyRaceList EnemyRaceList;
-        FoodItemList FoodItemList;
         public EnemyList()
         {
-            ProfessionList = new ProfessionList();
-            EnemyRaceList = new EnemyRaceList();
-            FoodItemList = new FoodItemList();
+            var professionList = new ProfessionList();
+            var enemyRaceList = new EnemyRaceList();
+            var foodItemList = new FoodItemList();
             List = new List<Enemy>
             {
-                new Enemy("Rat",ProfessionList.Lookup("Warrior"),EnemyRaceList.Lookup("Rodent"),new Stats(10,2,1,1,1,2,1,1,1), "Dice", new List<Drop>
+                new Enemy("Rat",professionList.Lookup("Warrior"),enemyRaceList.Lookup("Rodent"),new Stats(10,2,1,1,1,2,1,1,1), "Dice", new List<Drop>
                 {
-                    new Drop(50, new ItemStack(1,FoodItemList.Lookup("Cooked Shrimp"))),
+                    new Drop(50, new ItemStack(1,foodItemList.Lookup("Cooked Shrimp"))),
                 }),
-                new Enemy("Skeleton mage",ProfessionList.Lookup("Mage"),EnemyRaceList.Lookup("Undead"),new Stats(10,2,1,1,1,2,5,1,1), "Slider", new List<Drop>
+                new Enemy("Skeleton mage",professionList.Lookup("Mage"),enemyRaceList.Lookup("Undead"),new Stats(10,2,1,1,1,2,5,1,1), "Slider", new List<Drop>
                 {
-                    new Drop(50, new ItemStack(1,FoodItemList.Lookup("Cooked Shrimp"))),
+                    new Drop(50, new ItemStack(1,foodItemList.Lookup("Cooked Shrimp"))),
                 }),
-                new Enemy("Small goblin",ProfessionList.Lookup("Hunter"),EnemyRaceList.Lookup("Goblin"),new Stats(10,10,1,1,1,2,1,4,1), "Typing", new List<Drop>
+                new Enemy("Small goblin",professionList.Lookup("Hunter"),enemyRaceList.Lookup("Goblin"),new Stats(10,10,1,1,1,2,1,4,1), "Typing", new List<Drop>
                 {
-                    new Drop(50, new ItemStack(1,FoodItemList.Lookup("Cooked Shrimp"))),
+                    new Drop(50, new ItemStack(1,foodItemList.Lookup("Cooked Shrimp"))),
                 }),
             };
 
