@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using XperiaRPG.Scripts.Character.Player;
-using XperiaRPG.Scripts.Characters;
 
 namespace XperiaRPG.Scripts.Fighting
 {
@@ -16,7 +15,7 @@ namespace XperiaRPG.Scripts.Fighting
         public static bool TypingAttack()
         {
             
-            var List = new List<string>
+            var list = new List<string>
             {
                 "Elephant",
                 "Sunshine",
@@ -32,8 +31,8 @@ namespace XperiaRPG.Scripts.Fighting
 
             Console.WriteLine("Type this word quickly: ");
             var random = new Random();
-            var randIndex = random.Next(List.Count);
-            var randWord = List[randIndex];
+            var randIndex = random.Next(list.Count);
+            var randWord = list[randIndex];
 
             Console.WriteLine(randWord);
 
@@ -130,7 +129,7 @@ namespace XperiaRPG.Scripts.Fighting
         // works
         public static bool MemoryAttack(int numOfWords, int timeLimit)
         {
-            var List = new List<string>
+            var list = new List<string>
             {
                 "Elephant",
                 "Sunshine",
@@ -147,10 +146,10 @@ namespace XperiaRPG.Scripts.Fighting
             var rand = new Random();
             var randWords = "";
 
-            for (int i = 0; i < numOfWords; i++)
+            for (var i = 0; i < numOfWords; i++)
             {
-                var randIndex = rand.Next(List.Count);
-                randWords += $"{List[randIndex]} ";
+                var randIndex = rand.Next(list.Count);
+                randWords += $"{list[randIndex]} ";
             }
             Console.WriteLine("Remember these words:");
             Console.WriteLine(randWords);

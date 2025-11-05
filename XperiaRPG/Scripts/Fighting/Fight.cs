@@ -5,8 +5,8 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
+using XperiaRPG.Scripts.Character.Enemy;
 using XperiaRPG.Scripts.Character.Player;
-using XperiaRPG.Scripts.Characters;
 using XperiaRPG.Scripts.UI;
 
 namespace XperiaRPG.Scripts.Fighting
@@ -26,35 +26,32 @@ namespace XperiaRPG.Scripts.Fighting
             player.Die();
 
         }
-        public static void GiveLoot(Player player, Enemy enemy)
+        private static void GiveLoot(Player player, Enemy enemy)
         {
             var rand = new Random();
 
             foreach (var drop in enemy.DropTable)
             {
-                var randNum = rand.Next(1, 101); // roll 100
-                if (randNum <= drop.DropChance) // if rolled number is lower than drop chance, give item to player
+                if (rand.Next(1, 101) > drop.DropChance) continue; // if rolled number is lower than drop chance, give item to player
+                
+                Console.WriteLine($"You recieved: {drop.ItemStack.Quantity}x {drop.ItemStack.Name}");
+                Console.WriteLine("Add to inventory?");
+                var choice = Choice.YesNoValidation();
+                if (choice == 'y')
                 {
-                    Console.WriteLine($"You recieved: {drop.ItemStack.Quantity}x {drop.ItemStack.Name}");
-                    Console.WriteLine("Add to inventory?");
-                    var choice = Choice.YesNoValidation();
-                    if (choice == 'y')
-                    {
-                        player.Inventory.AddItemStack(drop.ItemStack);
-                    }
-                    else
-                    {
-                        Console.WriteLine($"{drop.ItemStack.Quantity}x {drop.ItemStack.Name} dropped on ground");
-                    }
+                    player.Inventory.AddItemStack(drop.ItemStack);
+                }
+                else
+                {
+                    Console.WriteLine($"{drop.ItemStack.Quantity}x {drop.ItemStack.Name} dropped on ground");
                 }
             }
         }
 
-        public static bool WonOrNot(Player player, Enemy enemy)
+        private static bool WonOrNot(Player player, Enemy enemy)
         {
             player.CombatStats.Update(player.Stats, enemy.Stats);
-            enemy.CombatStats.Update(enemy.Stats,player.Stats);
-            var random = new Random();
+            enemy.CombatStats.Update(enemy.Stats, player.Stats);
 
             // choose fighting style by enemy preffered
             var fightingStyle = enemy.PrefferedFightingStyle;
@@ -62,16 +59,14 @@ namespace XperiaRPG.Scripts.Fighting
            
             while (true) 
             {
+                var random = new Random();
                 Console.Clear();
                 // print stats
                 //player.Stats.Print();
                 //enemy.Stats.Print();
                 player.CombatStats.Print();
                 enemy.CombatStats.Print();
-
-
-
-
+                
                 // player attack first
                 var hit = false;
                 switch (fightingStyle)
@@ -91,21 +86,22 @@ namespace XperiaRPG.Scripts.Fighting
                 }
 
                 // decrease hp to enemy if hit
-                if (hit == true)
+                if (hit)
                 {
+                    
                     var damage = random.Next(
                         (int)player.CombatStats.Lookup("MinDmg").Value,
                         (int)player.CombatStats.Lookup("MaxDmg").Value
                         );
                     Console.WriteLine($"You dealt: {damage} points of damage");
-                    enemy.DecreaseHP(damage);
-                    if (enemy.CombatStats.Lookup("Health").Value <= 0) return true;
+                    enemy.DecreaseHp(damage);
+                    if (enemy.CombatStats.Lookup("Health").Value <= 0) return true; // if enemy is not dead, continue
                 }
 
                 // pause
                 Console.ReadLine();
 
-                var willEnemyHit = random.Next(1, 2);
+                var willEnemyHit = random.Next(1, 2); // TODO actual computation of chance to hit
                 if (willEnemyHit == 1)
                 {
                     var damage = random.Next(

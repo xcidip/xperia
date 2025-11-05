@@ -13,9 +13,9 @@ namespace XperiaRPG.Scripts.Items
     public abstract class Item
     {
         public string Name { get; set; }
-        public string Description { get; set; }
+        protected string Description { get; set; }
         public int RequiredLevel { get; set; }
-        public int Price { get; set; }
+        protected int Price { get; set; }
         public GearSlot GearSlot { get; set; } // mount, pickaxe, head slot...
         public List<AttBonus> AttributeBonusList { get; set; }
         public ConsoleColor ForeColor { get; }

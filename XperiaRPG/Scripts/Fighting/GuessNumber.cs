@@ -11,8 +11,7 @@ namespace XperiaRPG.Scripts.Fighting
     {
         public static int Play()
         {
-            var random = new Random();
-            var secretNumber = random.Next(1, 100); // Generates a random secretNumber between 1 and 100
+            var secretNumber = new Random().Next(1, 100); // Generates a random secretNumber between 1 and 100
 
             Console.WriteLine("Welcome to the number Guessing Game!");
 
@@ -44,7 +43,7 @@ namespace XperiaRPG.Scripts.Fighting
             }
             return attempts;
         }
-        public static void HighOrLow(int secretNumber, int guess)
+        private static void HighOrLow(int secretNumber, int guess)
         {
             if (guess < secretNumber) { Console.WriteLine("Too low! Try again."); return; }
             Console.WriteLine("Too high! Try again.");

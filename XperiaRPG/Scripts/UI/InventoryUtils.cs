@@ -34,7 +34,7 @@ namespace XperiaRPG.Scripts.UI
             return false;
         }
 
-        public static void PrintInventoryHeader(int lengthOfColumn, int numOfItems, int inventorySize)
+        private static void PrintInventoryHeader(int lengthOfColumn, int numOfItems, int inventorySize)
         {
             BorderUtility.PrintBorder(GlobalVariables.Columns, lengthOfColumn);
             Console.SetCursorPosition(5, Console.CursorTop - 1);
