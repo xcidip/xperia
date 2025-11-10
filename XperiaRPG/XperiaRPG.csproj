@@ -13,6 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <TargetFrameworkProfile />
+    <LangVersion>9</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -48,8 +49,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Scripts\Character\Attributes\Attribute.cs" />
     <Compile Include="Scripts\Character\Attributes\CombatStat.cs" />
+    <Compile Include="Scripts\Character\Attributes\ExperienceUtil.cs" />
     <Compile Include="Scripts\Character\Attributes\Skill.cs" />
-    <Compile Include="Scripts\Character\Attributes\Stat.cs" />
+    <Compile Include="Scripts\Character\Attributes\Skills\Stat.cs" />
     <Compile Include="Scripts\Character\Character.cs" />
     <Compile Include="Scripts\Character\Enemy\Enemy.cs" />
     <Compile Include="Scripts\Character\NPC\Npc.cs" />

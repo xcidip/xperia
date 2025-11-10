@@ -1,88 +1,88 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using XperiaRPG.Scripts.Character.Player;
-using XperiaRPG.Scripts.Misc;
-using XperiaRPG.Scripts.Skills;
 using XperiaRPG.Scripts.UI;
-using Attribute = XperiaRPG.Scripts.Character.Attributes.Attribute;
 
 namespace XperiaRPG.Scripts.Character.Attributes
 {
-    public class Skill : Attribute
+    public class Skill
     {
-        public string Type { get; }
+        public string Name { get; }
+        private int PreviousLevel { get; set; }
 
-        
-        public Skill(string type,string name, string shortName, string description) : base(name, shortName, description)
+        private int Level { get; set; }
+
+        private int _xp;
+        public int Xp
         {
-            Type = type;
+            get => _xp;
+            set
+            {
+                _xp += value;
+                Level = ExperienceUtil.GetLevelFromXp(_xp);
+
+                // if the level is increased play new level screen
+                if (Level <= PreviousLevel) return;
+                Cutscenes.NewLevel(Name, Level);
+                PreviousLevel = Level;
+            }
         }
+        public int ModifiedLevel => Level + Bonus;
+        private int Bonus { get; set; }
+        public string Description { get; }
+
+        public Skill(string name, string description)
+        {
+            Name = name;
+            Bonus = 0;
+            Xp = 0;
+            Description = description;
+        }
+
+        public void AddBonus(int amount) => Bonus += amount;
+        public void RemoveBonus(int amount) => Bonus -= amount;
+        public void AddXp(int amount) => Xp += amount;
+
+        public override string ToString() => $"{Name}: {ModifiedLevel} (Base {Level}, Bonus {Bonus})";
     }
 
+    
+    
     public class Skills
     {
-        private List<Skill> List { get; } = new List<Skill>
+        private readonly Dictionary<string, Skill> _skills = new();
+        private List<Skill> List { get; } = new()
         {
-            new Skill("","PLAYER","PLR", "is used for overcoming gear, weapon,... requirements"),
+            new Skill("Player level", "is used for overcoming gear, weapon,... requirements"),
                 
-            new Skill("Crafting","Cooking","Coo", "is for cooking food that could heal you out of combat"),
-            new Skill("Crafting","Alchemy","Alc", "is about making potions"),
-            new Skill("Crafting","Lthrworking","Lth", "is used for creating leather items"),
-            new Skill("Crafting","Tailoring","Tlr", "is used crafting cloth gear"),
-            new Skill("Crafting","Smithing","Smt", "is used crafting plate gear and weapons"),
+            new Skill("Cooking", "is for cooking food that could heal you out of combat"),
+            new Skill("Alchemy", "is about making potions"),
+            new Skill("Leatherworking", "is used for creating leather items"),
+            new Skill("Tailoring", "is used crafting cloth gear"),
+            new Skill("Smithing", "is used crafting plate gear and weapons"),
                 
-            new Skill("Gathering","Fishing","Fsh", "is pretty self explanatory, you can also cook the fish"),
-            new Skill("Gathering","Herbalism","Hrb", "is about gathering plants and flowers for alchemy"),
-            new Skill("Gathering","Mining","Mng", "is used for getting resources"),
-            new Skill("Gathering","Skinning","Skn", "is used for getting leather from animals for leatherworking"),
-            new Skill("Gathering","Slayer","Slr", "is about being a mercenary slaying monsters "),
+            new Skill("Fishing", "is pretty self explanatory, you can also cook the fish"),
+            new Skill("Herbalism", "is about gathering plants and flowers for alchemy"),
+            new Skill("Mining","is used for getting resources"),
+            new Skill("Skinning","is used for getting leather from animals for leatherworking"),
+            new Skill("Slayer", "is about being a mercenary slaying monsters "),
                 
-            new Skill("Misc","Bartering","Brt", "is about trading with money"),
-            new Skill("Misc","Seduction","Sdc", "is about seducing people for profit"),
-            new Skill("Misc","Traveling","Trv", "is about increasing travel speed"),
+            new Skill("Bartering", "is about trading with money"),
+            new Skill("Seduction", "is about seducing people for profit"),
+            new Skill("Traveling", "is about increasing travel speed"),
         };
 
-        public Skill Lookup(string name)
+        public void ShowAll()
         {
-            return List.Find(a => a?.Name == name);
+            foreach (var stat in _skills.Values)
+                Console.WriteLine($"{stat.Name}: {stat.ModifiedLevel}");
         }
-
-        public List<Skill> QueryByTypeList(string type)
-        {
-            return List.Where(a => a?.Type == type).ToList();
-        }
-
-        public void AddXp(string name, int amount)
-        {
-            var skill = Lookup(name);
-            if (skill == null)
-            {
-                Console.WriteLine("skill doesn't exist");
-                Choice.PressEnter();
-                return;
-            }
-
-            var bonus = (double)skill.PercentBonus / 100;
-
-            skill.Xp += amount + amount * bonus;
-        }
-        public void AddPercentBonus(string name, int amount)
-        {
-            Lookup(name).PercentBonus += amount;
-        }
+        
         public void Explain()
         {
-            foreach (var skill in List)
+            foreach (var stat in _skills.Values)
             {
-                Console.WriteLine($"{skill.ShortName} - {skill.Name} - {skill.Description}");
+                Console.WriteLine($"{stat.Name} - {stat.Description}");
             }
-        }
-        public void Print()
-        {
-            var attributeList = List.Cast<Attribute>().ToList();
-
-            Utility.PrintAttributes(attributeList,42,GlobalVariables.Columns,"skills", "| {0,-12} LVL: {1,-3} {4,-6} XP: {2,-8}");
         }
     }
 

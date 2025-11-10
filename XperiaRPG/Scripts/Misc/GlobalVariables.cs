@@ -10,8 +10,6 @@ namespace XperiaRPG.Scripts.Misc
 
     public static class GlobalVariables
     {
-        public static int Columns { get; set; }
-
         private static int _invSize;
         public static int InvSize
         {

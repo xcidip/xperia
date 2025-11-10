@@ -26,26 +26,25 @@ namespace XperiaRPG.Scripts.Fighting
             player.Die();
 
         }
-        public static void GiveLoot(Player player, Enemy enemy)
+        private static void GiveLoot(Player player, Enemy enemy)
         {
             var rand = new Random();
 
             foreach (var drop in enemy.DropTable)
             {
                 var randNum = rand.Next(1, 101); // roll 100
-                if (randNum <= drop.DropChance) // if rolled number is lower than drop chance, give item to player
+                if (randNum > drop.DropChance) continue; // if rolled number is lower than drop chance, give item to player
+                
+                Console.WriteLine($"You recieved: {drop.ItemStack.Quantity}x {drop.ItemStack.Name}");
+                Console.WriteLine("Add to inventory?");
+                var choice = Choice.YesNoValidation();
+                if (choice == 'y')
                 {
-                    Console.WriteLine($"You recieved: {drop.ItemStack.Quantity}x {drop.ItemStack.Name}");
-                    Console.WriteLine("Add to inventory?");
-                    var choice = Choice.YesNoValidation();
-                    if (choice == 'y')
-                    {
-                        player.Inventory.AddItemStack(drop.ItemStack);
-                    }
-                    else
-                    {
-                        Console.WriteLine($"{drop.ItemStack.Quantity}x {drop.ItemStack.Name} dropped on ground");
-                    }
+                    player.Inventory.AddItemStack(drop.ItemStack);
+                }
+                else
+                {
+                    Console.WriteLine($"{drop.ItemStack.Quantity}x {drop.ItemStack.Name} dropped on ground");
                 }
             }
         }
@@ -63,32 +62,16 @@ namespace XperiaRPG.Scripts.Fighting
             while (true) 
             {
                 Console.Clear();
-                // print stats
-                //player.Stats.Print();
-                //enemy.Stats.Print();
-                player.CombatStats.Print();
-                enemy.CombatStats.Print();
-
-
-
-
+                // TODO print player and enemy stats
+                
                 // player attack first
-                var hit = false;
-                switch (fightingStyle)
+                var hit = fightingStyle switch
                 {
-                    case "Slider":
-                        hit = FightingStyles.SliderAttack(100);
-                        break;
-                    case "Memory":
-                        hit = FightingStyles.MemoryAttack(3, 5000);
-                        break;
-                    case "Typing":
-                        hit = FightingStyles.TypingAttack();
-                        break;
-                    default: // (dice)
-                        hit = FightingStyles.DiceAttack();
-                        break;
-                }
+                    "Slider" => FightingStyles.SliderAttack(100),
+                    "Memory" => FightingStyles.MemoryAttack(3, 5000),
+                    "Typing" => FightingStyles.TypingAttack(),
+                    _ => FightingStyles.DiceAttack()
+                };
 
                 // decrease hp to enemy if hit
                 if (hit == true)
@@ -106,23 +89,17 @@ namespace XperiaRPG.Scripts.Fighting
                 Console.ReadLine();
 
                 var willEnemyHit = random.Next(1, 2);
-                if (willEnemyHit == 1)
-                {
-                    var damage = random.Next(
-                        (int)enemy.CombatStats.Lookup("MinDmg").Value,
-                        (int)enemy.CombatStats.Lookup("MaxDmg").Value
-                    );
-                    player.CombatStats.DecreaseHP(damage);
-                    Console.WriteLine($"Enemy dealt: {damage} points of damage");
-                    if (player.CombatStats.Lookup("Health").Value <= 0) return false;
-                    Choice.PressEnter();
-                }
+                if (willEnemyHit != 1) continue;
+                
+                var damages = random.Next(
+                    (int)enemy.CombatStats.Lookup("MinDmg").Value,
+                    (int)enemy.CombatStats.Lookup("MaxDmg").Value
+                );
+                player.CombatStats.DecreaseHP(damages);
+                Console.WriteLine($"Enemy dealt: {damages} points of damage");
+                if (player.CombatStats.Lookup("Health").Value <= 0) return false;
+                Choice.PressEnter();
             } 
-            
-
-
-
-
         }
     }
 }

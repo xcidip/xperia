@@ -1,16 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Policy;
-using System.Text;
 using System.Threading;
-using XperiaRPG.Scripts.Character.Attributes;
-using XperiaRPG.Scripts.Character.Player;
 using XperiaRPG.Scripts.Items;
-using XperiaRPG.Scripts.Misc;
-using XperiaRPG.Scripts.UI;
 
-namespace XperiaRPG.Scripts.Skills
+namespace XperiaRPG.Scripts.Character.Attributes
 {
     public class Recipe
     {
@@ -60,35 +54,17 @@ namespace XperiaRPG.Scripts.Skills
              */
             if (recipeList.List.Count == 0) { Console.WriteLine("No recipes!"); return; }
 
-            const int columnsLength = 85;
-            var columns = (int)1;
-            if (GlobalVariables.Columns >= 4) columns = 2;
-
-            BorderUtility.PrintHeaderBorder(header, columns,columnsLength);
-
             var i = 0;
             foreach (var recipe in recipeList.List)
             {
-                Console.Write($"{"| (" + (i + 1) + ") ",-4}"); // (1)
                 
                 var itemsNeeded = recipe.List.Aggregate("", (current, item) => current + $"{item.Quantity}x {item.Name} ");
-                Console.Write($"{recipe.Result.Name + "(" + recipe.Xp + "xp) = " + itemsNeeded,-(columnsLength-5)}");
+                Console.Write(recipe.Result.Name + "(" + recipe.Xp + "xp)" + itemsNeeded);
                 i++;
-
-                if (i % columns != 0 && i != recipeList.List.Count) continue;
-
-                var remainingItemsInRow = i % columns;
-                var blankSpaces = remainingItemsInRow == 0 ? 0 : columns - remainingItemsInRow;
-
-                // Print the blank spaces for the remaining items in the row
-                for (var j = 0; j < blankSpaces; j++)
-                {
-                    Console.Write($"|{new string(' ', columnsLength)}");
-                }
+                
 
                 Console.WriteLine("|");
             }
-            BorderUtility.PrintBorder(columns, columnsLength);
         }
     }
 
